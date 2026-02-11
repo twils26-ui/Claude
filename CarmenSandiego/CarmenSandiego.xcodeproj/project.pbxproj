@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A71C4E2A2B3F00010078D4A1 /* CarmenSandiegoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E292B3F00010078D4A1 /* CarmenSandiegoApp.swift */; };
+		A71C4E2C2B3F00020078D4A1 /* Case.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E2B2B3F00020078D4A1 /* Case.swift */; };
+		A71C4E2E2B3F00030078D4A1 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E2D2B3F00030078D4A1 /* City.swift */; };
+		A71C4E302B3F00040078D4A1 /* StolenItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E2F2B3F00040078D4A1 /* StolenItem.swift */; };
+		A71C4E322B3F00050078D4A1 /* Suspect.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E312B3F00050078D4A1 /* Suspect.swift */; };
+		A71C4E342B3F00060078D4A1 /* CaseGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E332B3F00060078D4A1 /* CaseGenerator.swift */; };
+		A71C4E362B3F00070078D4A1 /* ClueGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E352B3F00070078D4A1 /* ClueGenerator.swift */; };
+		A71C4E382B3F00080078D4A1 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E372B3F00080078D4A1 /* GameState.swift */; };
+		A71C4E3A2B3F00090078D4A1 /* ArrestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E392B3F00090078D4A1 /* ArrestView.swift */; };
+		A71C4E3C2B3F000A0078D4A1 /* BriefingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E3B2B3F000A0078D4A1 /* BriefingView.swift */; };
+		A71C4E3E2B3F000B0078D4A1 /* CareerSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E3D2B3F000B0078D4A1 /* CareerSummaryView.swift */; };
+		A71C4E402B3F000C0078D4A1 /* CaseResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E3F2B3F000C0078D4A1 /* CaseResultView.swift */; };
+		A71C4E422B3F000D0078D4A1 /* CityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E412B3F000D0078D4A1 /* CityView.swift */; };
+		A71C4E442B3F000E0078D4A1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E432B3F000E0078D4A1 /* ContentView.swift */; };
+		A71C4E462B3F000F0078D4A1 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E452B3F000F0078D4A1 /* GameOverView.swift */; };
+		A71C4E482B3F00100078D4A1 /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E472B3F00100078D4A1 /* MainMenuView.swift */; };
+		A71C4E4A2B3F00110078D4A1 /* TravelMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E492B3F00110078D4A1 /* TravelMapView.swift */; };
+		A71C4E4C2B3F00120078D4A1 /* WarrantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C4E4B2B3F00120078D4A1 /* WarrantView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A71C4E1E2B3F00000078D4A1 /* CarmenSandiego.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarmenSandiego.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A71C4E292B3F00010078D4A1 /* CarmenSandiegoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarmenSandiegoApp.swift; sourceTree = "<group>"; };
+		A71C4E2B2B3F00020078D4A1 /* Case.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Case.swift; sourceTree = "<group>"; };
+		A71C4E2D2B3F00030078D4A1 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
+		A71C4E2F2B3F00040078D4A1 /* StolenItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StolenItem.swift; sourceTree = "<group>"; };
+		A71C4E312B3F00050078D4A1 /* Suspect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Suspect.swift; sourceTree = "<group>"; };
+		A71C4E332B3F00060078D4A1 /* CaseGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseGenerator.swift; sourceTree = "<group>"; };
+		A71C4E352B3F00070078D4A1 /* ClueGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClueGenerator.swift; sourceTree = "<group>"; };
+		A71C4E372B3F00080078D4A1 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		A71C4E392B3F00090078D4A1 /* ArrestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrestView.swift; sourceTree = "<group>"; };
+		A71C4E3B2B3F000A0078D4A1 /* BriefingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingView.swift; sourceTree = "<group>"; };
+		A71C4E3D2B3F000B0078D4A1 /* CareerSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareerSummaryView.swift; sourceTree = "<group>"; };
+		A71C4E3F2B3F000C0078D4A1 /* CaseResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseResultView.swift; sourceTree = "<group>"; };
+		A71C4E412B3F000D0078D4A1 /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
+		A71C4E432B3F000E0078D4A1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A71C4E452B3F000F0078D4A1 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		A71C4E472B3F00100078D4A1 /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
+		A71C4E492B3F00110078D4A1 /* TravelMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelMapView.swift; sourceTree = "<group>"; };
+		A71C4E4B2B3F00120078D4A1 /* WarrantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarrantView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A71C4E1B2B3F00000078D4A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A71C4E152B3F00000078D4A1 = {
+			isa = PBXGroup;
+			children = (
+				A71C4E202B3F00000078D4A1 /* CarmenSandiego */,
+				A71C4E1F2B3F00000078D4A1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A71C4E1F2B3F00000078D4A1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A71C4E1E2B3F00000078D4A1 /* CarmenSandiego.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A71C4E202B3F00000078D4A1 /* CarmenSandiego */ = {
+			isa = PBXGroup;
+			children = (
+				A71C4E292B3F00010078D4A1 /* CarmenSandiegoApp.swift */,
+				A71C4E502B3F00130078D4A1 /* Models */,
+				A71C4E512B3F00140078D4A1 /* GameEngine */,
+				A71C4E522B3F00150078D4A1 /* Views */,
+			);
+			path = CarmenSandiego;
+			sourceTree = "<group>";
+		};
+		A71C4E502B3F00130078D4A1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A71C4E2B2B3F00020078D4A1 /* Case.swift */,
+				A71C4E2D2B3F00030078D4A1 /* City.swift */,
+				A71C4E2F2B3F00040078D4A1 /* StolenItem.swift */,
+				A71C4E312B3F00050078D4A1 /* Suspect.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A71C4E512B3F00140078D4A1 /* GameEngine */ = {
+			isa = PBXGroup;
+			children = (
+				A71C4E332B3F00060078D4A1 /* CaseGenerator.swift */,
+				A71C4E352B3F00070078D4A1 /* ClueGenerator.swift */,
+				A71C4E372B3F00080078D4A1 /* GameState.swift */,
+			);
+			path = GameEngine;
+			sourceTree = "<group>";
+		};
+		A71C4E522B3F00150078D4A1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A71C4E392B3F00090078D4A1 /* ArrestView.swift */,
+				A71C4E3B2B3F000A0078D4A1 /* BriefingView.swift */,
+				A71C4E3D2B3F000B0078D4A1 /* CareerSummaryView.swift */,
+				A71C4E3F2B3F000C0078D4A1 /* CaseResultView.swift */,
+				A71C4E412B3F000D0078D4A1 /* CityView.swift */,
+				A71C4E432B3F000E0078D4A1 /* ContentView.swift */,
+				A71C4E452B3F000F0078D4A1 /* GameOverView.swift */,
+				A71C4E472B3F00100078D4A1 /* MainMenuView.swift */,
+				A71C4E492B3F00110078D4A1 /* TravelMapView.swift */,
+				A71C4E4B2B3F00120078D4A1 /* WarrantView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A71C4E1D2B3F00000078D4A1 /* CarmenSandiego */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A71C4E5A2B3F00170078D4A1 /* Build configuration list for PBXNativeTarget "CarmenSandiego" */;
+			buildPhases = (
+				A71C4E1A2B3F00000078D4A1 /* Sources */,
+				A71C4E1B2B3F00000078D4A1 /* Frameworks */,
+				A71C4E1C2B3F00000078D4A1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarmenSandiego;
+			productName = CarmenSandiego;
+			productReference = A71C4E1E2B3F00000078D4A1 /* CarmenSandiego.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A71C4E162B3F00000078D4A1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A71C4E1D2B3F00000078D4A1 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A71C4E192B3F00000078D4A1 /* Build configuration list for PBXProject "CarmenSandiego" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A71C4E152B3F00000078D4A1;
+			productRefGroup = A71C4E1F2B3F00000078D4A1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A71C4E1D2B3F00000078D4A1 /* CarmenSandiego */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A71C4E1C2B3F00000078D4A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A71C4E1A2B3F00000078D4A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A71C4E2A2B3F00010078D4A1 /* CarmenSandiegoApp.swift in Sources */,
+				A71C4E2C2B3F00020078D4A1 /* Case.swift in Sources */,
+				A71C4E2E2B3F00030078D4A1 /* City.swift in Sources */,
+				A71C4E302B3F00040078D4A1 /* StolenItem.swift in Sources */,
+				A71C4E322B3F00050078D4A1 /* Suspect.swift in Sources */,
+				A71C4E342B3F00060078D4A1 /* CaseGenerator.swift in Sources */,
+				A71C4E362B3F00070078D4A1 /* ClueGenerator.swift in Sources */,
+				A71C4E382B3F00080078D4A1 /* GameState.swift in Sources */,
+				A71C4E3A2B3F00090078D4A1 /* ArrestView.swift in Sources */,
+				A71C4E3C2B3F000A0078D4A1 /* BriefingView.swift in Sources */,
+				A71C4E3E2B3F000B0078D4A1 /* CareerSummaryView.swift in Sources */,
+				A71C4E402B3F000C0078D4A1 /* CaseResultView.swift in Sources */,
+				A71C4E422B3F000D0078D4A1 /* CityView.swift in Sources */,
+				A71C4E442B3F000E0078D4A1 /* ContentView.swift in Sources */,
+				A71C4E462B3F000F0078D4A1 /* GameOverView.swift in Sources */,
+				A71C4E482B3F00100078D4A1 /* MainMenuView.swift in Sources */,
+				A71C4E4A2B3F00110078D4A1 /* TravelMapView.swift in Sources */,
+				A71C4E4C2B3F00120078D4A1 /* WarrantView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A71C4E552B3F00160078D4A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A71C4E562B3F00160078D4A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A71C4E582B3F00170078D4A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CarmenSandiego;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.acme.carmensandiego;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A71C4E592B3F00170078D4A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CarmenSandiego;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.acme.carmensandiego;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A71C4E192B3F00000078D4A1 /* Build configuration list for PBXProject "CarmenSandiego" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A71C4E552B3F00160078D4A1 /* Debug */,
+				A71C4E562B3F00160078D4A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A71C4E5A2B3F00170078D4A1 /* Build configuration list for PBXNativeTarget "CarmenSandiego" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A71C4E582B3F00170078D4A1 /* Debug */,
+				A71C4E592B3F00170078D4A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A71C4E162B3F00000078D4A1 /* Project object */;
+}
