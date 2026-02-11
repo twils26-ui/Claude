@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>Where in the World is Carmen Sandiego?</title>
+<style>
+:root {
+  --red: #d42020;
+  --yellow: #f0c030;
+  --cyan: #40d0e0;
+  --green: #40c060;
+  --orange: #e08030;
+  --dark-bg: #0a0a14;
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--dark-bg);
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  position: absolute;
+  top: 0; left: 0;
+  overflow: hidden;
+}
+.screen.active { display: flex; }
+
+.scrollable {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn:active { transform: scale(0.96); }
+.btn-yellow { background: var(--yellow); color: #000; }
+.btn-cyan { background: var(--cyan); color: #000; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-green { background: var(--green); color: #000; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--cyan);
+}
+.btn-full { width: 100%; }
+.btn:disabled { opacity: 0.3; pointer-events: none; }
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+/* Action bar */
+.action-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.8);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cyan);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.action-btn:active { background: rgba(255,255,255,0.05); }
+.action-btn .icon { font-size: 20px; }
+.action-btn.yellow { color: var(--yellow); border-color: rgba(240,192,48,0.3); }
+.action-btn.red { color: var(--red); border-color: rgba(212,32,32,0.3); }
+.action-btn.green { color: var(--green); border-color: rgba(64,192,96,0.3); }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.clue-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.clue-icon {
+  font-size: 18px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.clue-label {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.clue-text { font-size: 13px; line-height: 1.5; }
+.clue-dest { border-color: rgba(64,208,224,0.15); }
+.clue-dest .clue-icon, .clue-dest .clue-label { color: var(--cyan); }
+.clue-suspect { border-color: rgba(224,128,48,0.15); }
+.clue-suspect .clue-icon, .clue-suspect .clue-label { color: var(--orange); }
+
+/* Evidence */
+.evidence-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12px;
+}
+.evidence-label { color: #888; }
+.evidence-value { color: #fff; font-weight: bold; }
+.evidence-unknown { color: #444; }
+
+/* Suspect row */
+.suspect-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(240,192,48,0.15);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: rgba(240,192,48,0.03);
+  transition: background 0.15s;
+}
+.suspect-row.selected {
+  background: var(--yellow);
+  color: #000;
+  border-color: var(--yellow);
+}
+.suspect-row.selected .suspect-traits { color: rgba(0,0,0,0.6); }
+.suspect-name { font-size: 13px; font-weight: bold; }
+.suspect-traits { font-size: 10px; color: #888; }
+
+/* Destination row */
+.dest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border: 1px solid rgba(64,208,224,0.1);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.02);
+}
+.dest-row:active { background: rgba(255,255,255,0.06); }
+.dest-row.disabled { opacity: 0.3; pointer-events: none; }
+.dest-name { font-size: 13px; font-weight: bold; }
+.dest-country { font-size: 11px; color: var(--cyan); }
+.dest-fuel { color: var(--yellow); font-size: 13px; font-weight: bold; }
+.dest-fuel.expensive { color: var(--red); }
+.dest-visited { color: var(--green); font-size: 11px; margin-left: 8px; }
+
+/* Section headers */
+.section-title {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* Map */
+.minimap {
+  position: relative;
+  height: 160px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(64,208,224,0.15);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.minimap-dot {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(64,208,224,0.3);
+  transform: translate(-50%, -50%);
+}
+.minimap-dot.player {
+  width: 8px; height: 8px;
+  background: var(--yellow);
+  box-shadow: 0 0 8px var(--yellow);
+  z-index: 2;
+}
+.minimap-dot.visited { background: rgba(64,192,96,0.5); }
+.minimap-label {
+  position: absolute;
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--yellow);
+  transform: translate(-50%, -100%);
+  margin-top: -6px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(64,208,224,0.15);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+.search-box input::placeholder { color: #555; }
+
+/* Warren */
+.warren-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.warren-icon {
+  width: 56px; height: 56px;
+  background: rgba(240,192,48,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.warren-label {
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--yellow);
+  text-align: center;
+  margin-top: 4px;
+  letter-spacing: 2px;
+}
+.warren-speech {
+  background: rgba(240,192,48,0.06);
+  border: 1px solid rgba(240,192,48,0.15);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--yellow);
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Warrant badge */
+.warrant-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(64,192,96,0.08);
+  border: 1px solid rgba(64,192,96,0.25);
+  border-radius: 8px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+/* Thief banner */
+.thief-banner {
+  background: var(--red);
+  color: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Fuel colors */
+.fuel-green { color: var(--green); }
+.fuel-yellow { color: var(--yellow); }
+.fuel-red { color: var(--red); }
+
+/* Fade in animation */
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Result screen */
+.result-icon { font-size: 72px; text-align: center; margin: 20px 0; }
+.result-title {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.result-desc {
+  font-size: 14px;
+  text-align: center;
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+/* Title screen */
+#menu-screen {
+  background: linear-gradient(to bottom, #1a0030, #0a0a18, #000);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.title-sub {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--yellow);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+.title-carmen {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 0 0 30px rgba(212,32,32,0.5);
+  line-height: 1;
+}
+.title-sandiego {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 0 0 20px rgba(212,32,32,0.4);
+}
+.title-q {
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--yellow);
+  margin-top: 4px;
+}
+.title-silhouette {
+  font-size: 80px;
+  color: rgba(212,32,32,0.3);
+  margin: 24px 0;
+}
+.name-entry {
+  width: 80%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.name-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(64,192,96,0.4);
+  border-radius: 8px;
+  color: var(--green);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+  margin-bottom: 16px;
+}
+.name-input::placeholder { color: rgba(64,192,96,0.3); }
+.name-label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.vile-credit {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  font-size: 11px;
+  color: #444;
+}
+
+/* Briefing */
+#briefing-screen { background: linear-gradient(to bottom, #001020, #000); }
+.chief-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.chief-icon { font-size: 36px; color: var(--cyan); }
+.chief-label { font-size: 11px; color: var(--cyan); letter-spacing: 2px; }
+.chief-name { font-size: 18px; font-weight: 900; }
+.brief-case {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.brief-text { font-size: 14px; line-height: 1.8; margin-bottom: 12px; }
+.brief-highlight { color: #fff; font-weight: bold; }
+.brief-item { color: var(--yellow); font-style: italic; }
+.brief-fuel { color: var(--orange); }
+.brief-green { color: var(--green); font-weight: bold; }
+
+/* Rank badge */
+.rank-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid rgba(240,192,48,0.3);
+  border-radius: 6px;
+  margin-left: auto;
+}
+.rank-icon { font-size: 18px; }
+.rank-label { font-size: 9px; font-weight: bold; color: var(--yellow); letter-spacing: 1px; }
+
+/* City header */
+.city-header {
+  padding: 16px;
+  background: rgba(255,255,255,0.02);
+  flex-shrink: 0;
+}
+.city-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.city-pin { font-size: 22px; color: var(--red); }
+.city-name { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+.city-country { font-size: 13px; color: var(--cyan); }
+.city-continent {
+  font-size: 9px; font-weight: bold; color: #000;
+  background: var(--cyan); padding: 3px 8px; border-radius: 10px;
+  margin-left: auto; letter-spacing: 1px;
+}
+.city-landmark { font-size: 12px; color: rgba(240,192,48,0.7); margin-top: 6px; }
+.city-desc { font-size: 11px; color: #666; margin-top: 4px; line-height: 1.5; }
+
+/* Confirm modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal-box {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+}
+.modal-title { font-size: 16px; font-weight: bold; margin-bottom: 12px; }
+.modal-text { font-size: 13px; color: #aaa; margin-bottom: 20px; line-height: 1.5; }
+.modal-buttons { display: flex; gap: 10px; }
+.modal-buttons .btn { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ==================== MAIN MENU ==================== -->
+<div id="menu-screen" class="screen active">
+  <div id="menu-title">
+    <div class="title-sub">WHERE IN THE WORLD IS</div>
+    <div class="title-carmen">CARMEN</div>
+    <div class="title-sandiego">SANDIEGO</div>
+    <div class="title-q">?</div>
+    <div class="title-silhouette">&#128694;</div>
+  </div>
+  <div id="menu-start" style="cursor:pointer">
+    <div style="color:var(--yellow);font-size:16px;font-weight:bold;letter-spacing:2px">TAP TO BEGIN</div>
+  </div>
+  <div id="menu-name" class="name-entry" style="display:none">
+    <div class="name-label">ENTER YOUR NAME, DETECTIVE</div>
+    <input type="text" id="name-input" class="name-input" placeholder="Your Name" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="words">
+    <button class="btn btn-yellow btn-full" onclick="startGame()">&#128269; START INVESTIGATION</button>
+  </div>
+  <div class="vile-credit">A V.I.L.E. Production</div>
+</div>
+
+<!-- ==================== BRIEFING ==================== -->
+<div id="briefing-screen" class="screen">
+  <div class="chief-header">
+    <div class="chief-icon">&#128250;</div>
+    <div>
+      <div class="chief-label">INCOMING TRANSMISSION</div>
+      <div class="chief-name">THE CHIEF</div>
+    </div>
+    <div class="rank-badge">
+      <div class="rank-icon" id="brief-rank-icon">&#128737;</div>
+      <div class="rank-label" id="brief-rank-label">ROOKIE</div>
+    </div>
+  </div>
+  <div class="scrollable fade-in" id="briefing-content"></div>
+  <div style="padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));flex-shrink:0">
+    <button class="btn btn-yellow btn-full" id="briefing-go-btn" onclick="proceedToCity()">&#9992; HEAD TO CITY</button>
+  </div>
+</div>
+
+<!-- ==================== CITY ==================== -->
+<div id="city-screen" class="screen">
+  <div class="topbar">
+    <div>
+      <span id="city-fuel-icon">&#9981;</span>
+      <span id="city-fuel-num" class="fuel-green" style="font-size:18px;font-weight:bold"></span>
+      <span style="font-size:10px;color:#888;letter-spacing:1px"> FUEL</span>
+    </div>
+    <div id="city-case-num" style="font-size:12px;color:var(--yellow);font-weight:bold"></div>
+    <div>
+      <span id="city-warrant-icon">&#128196;</span>
+      <span style="font-size:10px;color:#888;letter-spacing:1px"> WARRANT</span>
+    </div>
+  </div>
+  <div class="city-header" id="city-header-area"></div>
+  <div class="scrollable" id="city-content"></div>
+  <div class="action-bar" id="city-actions"></div>
+</div>
+
+<!-- ==================== TRAVEL ==================== -->
+<div id="travel-screen" class="screen">
+  <div class="topbar">
+    <button class="btn btn-outline" onclick="showScreen('city')" style="padding:8px 12px;font-size:12px">&#8592; BACK</button>
+    <div>
+      <span>&#9981;</span>
+      <span id="travel-fuel" class="fuel-green" style="font-size:16px;font-weight:bold"></span>
+      <span style="font-size:10px;color:#888"> FUEL</span>
+    </div>
+  </div>
+  <div class="scrollable">
+    <div class="minimap" id="travel-map"></div>
+    <div class="search-box">
+      <span>&#128269;</span>
+      <input type="text" id="travel-search" placeholder="Search city or country..." oninput="filterDestinations()" autocomplete="off" autocorrect="off">
+    </div>
+    <div id="dest-list"></div>
+  </div>
+</div>
+
+<!-- ==================== WARRANT ==================== -->
+<div id="warrant-screen" class="screen">
+  <div class="topbar">
+    <button class="btn btn-outline" onclick="showScreen('city')" style="padding:8px 12px;font-size:12px">&#8592; BACK</button>
+    <div style="font-size:14px;font-weight:bold;color:var(--yellow);letter-spacing:2px">WARRANT OFFICE</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="scrollable" id="warrant-content"></div>
+</div>
+
+<!-- ==================== RESULT ==================== -->
+<div id="result-screen" class="screen" style="align-items:center;justify-content:center">
+  <div class="scrollable" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" id="result-content"></div>
+</div>
+
+<!-- ==================== CAREER ==================== -->
+<div id="career-screen" class="screen" style="align-items:center;justify-content:center">
+  <div class="scrollable" style="display:flex;flex-direction:column;align-items:center;justify-content:center" id="career-content"></div>
+</div>
+
+<!-- ==================== CONFIRM MODAL ==================== -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-text" id="modal-text"></div>
+    <div class="modal-buttons">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-cyan" id="modal-confirm-btn">Fly There</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// GAME DATA
+// ============================================================
+
+const CITIES = [
+  { id:"london", name:"London", country:"England", continent:"Europe", lat:51.5074, lng:-0.1278, landmark:"Big Ben", desc:"The fog-covered capital of England, home to the Thames and royal palaces.", currency:"Pound", language:"English", flagColors:["Red","White","Blue"] },
+  { id:"paris", name:"Paris", country:"France", continent:"Europe", lat:48.8566, lng:2.3522, landmark:"Eiffel Tower", desc:"The City of Light, famous for art, cuisine, and the Seine.", currency:"Euro", language:"French", flagColors:["Blue","White","Red"] },
+  { id:"rome", name:"Rome", country:"Italy", continent:"Europe", lat:41.9028, lng:12.4964, landmark:"Colosseum", desc:"The Eternal City, once the heart of a vast empire.", currency:"Euro", language:"Italian", flagColors:["Green","White","Red"] },
+  { id:"cairo", name:"Cairo", country:"Egypt", continent:"Africa", lat:30.0444, lng:31.2357, landmark:"Great Pyramids", desc:"Ancient city on the Nile, gateway to the Pyramids of Giza.", currency:"Egyptian Pound", language:"Arabic", flagColors:["Red","White","Black"] },
+  { id:"tokyo", name:"Tokyo", country:"Japan", continent:"Asia", lat:35.6762, lng:139.6503, landmark:"Tokyo Tower", desc:"A dazzling metropolis blending ancient tradition and cutting-edge technology.", currency:"Yen", language:"Japanese", flagColors:["White","Red"] },
+  { id:"beijing", name:"Beijing", country:"China", continent:"Asia", lat:39.9042, lng:116.4074, landmark:"Forbidden City", desc:"The sprawling capital of China, steeped in imperial history.", currency:"Yuan", language:"Mandarin", flagColors:["Red","Yellow"] },
+  { id:"newdelhi", name:"New Delhi", country:"India", continent:"Asia", lat:28.6139, lng:77.2090, landmark:"Taj Mahal", desc:"A vibrant capital where ancient temples meet modern bustle.", currency:"Rupee", language:"Hindi", flagColors:["Orange","White","Green"] },
+  { id:"moscow", name:"Moscow", country:"Russia", continent:"Europe", lat:55.7558, lng:37.6173, landmark:"Kremlin", desc:"The vast Russian capital, known for its onion domes and Red Square.", currency:"Ruble", language:"Russian", flagColors:["White","Blue","Red"] },
+  { id:"newyork", name:"New York", country:"USA", continent:"North America", lat:40.7128, lng:-74.0060, landmark:"Statue of Liberty", desc:"The city that never sleeps, a towering metropolis of culture and commerce.", currency:"Dollar", language:"English", flagColors:["Red","White","Blue"] },
+  { id:"rio", name:"Rio de Janeiro", country:"Brazil", continent:"South America", lat:-22.9068, lng:-43.1729, landmark:"Christ the Redeemer", desc:"A colorful city of samba, sun-kissed beaches, and Sugarloaf Mountain.", currency:"Real", language:"Portuguese", flagColors:["Green","Yellow","Blue"] },
+  { id:"sydney", name:"Sydney", country:"Australia", continent:"Oceania", lat:-33.8688, lng:151.2093, landmark:"Opera House", desc:"A harbor city famous for its iconic Opera House and sunny beaches.", currency:"Australian Dollar", language:"English", flagColors:["Blue","Red","White"] },
+  { id:"nairobi", name:"Nairobi", country:"Kenya", continent:"Africa", lat:-1.2921, lng:36.8219, landmark:"Nairobi National Park", desc:"A bustling East African city on the edge of vast wildlife reserves.", currency:"Kenyan Shilling", language:"Swahili", flagColors:["Black","Red","Green"] },
+  { id:"bangkok", name:"Bangkok", country:"Thailand", continent:"Asia", lat:13.7563, lng:100.5018, landmark:"Grand Palace", desc:"A city of golden temples, floating markets, and vibrant street life.", currency:"Baht", language:"Thai", flagColors:["Red","White","Blue"] },
+  { id:"lima", name:"Lima", country:"Peru", continent:"South America", lat:-12.0464, lng:-77.0428, landmark:"Machu Picchu", desc:"The colonial capital of Peru, gateway to ancient Incan wonders.", currency:"Sol", language:"Spanish", flagColors:["Red","White"] },
+  { id:"mexico", name:"Mexico City", country:"Mexico", continent:"North America", lat:19.4326, lng:-99.1332, landmark:"Aztec Templo Mayor", desc:"A sprawling capital built on the ruins of the Aztec empire.", currency:"Peso", language:"Spanish", flagColors:["Green","White","Red"] },
+  { id:"istanbul", name:"Istanbul", country:"Turkey", continent:"Europe", lat:41.0082, lng:28.9784, landmark:"Hagia Sophia", desc:"A city straddling two continents, rich with Ottoman and Byzantine history.", currency:"Lira", language:"Turkish", flagColors:["Red","White"] },
+  { id:"athens", name:"Athens", country:"Greece", continent:"Europe", lat:37.9838, lng:23.7275, landmark:"Parthenon", desc:"The cradle of Western civilization, crowned by the ancient Acropolis.", currency:"Euro", language:"Greek", flagColors:["Blue","White"] },
+  { id:"berlin", name:"Berlin", country:"Germany", continent:"Europe", lat:52.5200, lng:13.4050, landmark:"Brandenburg Gate", desc:"A city reborn from division, now a hub of art and innovation.", currency:"Euro", language:"German", flagColors:["Black","Red","Yellow"] },
+  { id:"buenos_aires", name:"Buenos Aires", country:"Argentina", continent:"South America", lat:-34.6037, lng:-58.3816, landmark:"Casa Rosada", desc:"The Paris of South America, famous for tango and grand boulevards.", currency:"Argentine Peso", language:"Spanish", flagColors:["Blue","White"] },
+  { id:"marrakech", name:"Marrakech", country:"Morocco", continent:"Africa", lat:31.6295, lng:-7.9811, landmark:"Jemaa el-Fnaa", desc:"A sensory feast of souks, spices, and desert sunsets.", currency:"Dirham", language:"Arabic", flagColors:["Red","Green"] },
+  { id:"kathmandu", name:"Kathmandu", country:"Nepal", continent:"Asia", lat:27.7172, lng:85.3240, landmark:"Boudhanath Stupa", desc:"A mystical valley city at the foot of the mighty Himalayas.", currency:"Nepalese Rupee", language:"Nepali", flagColors:["Red","Blue"] },
+  { id:"oslo", name:"Oslo", country:"Norway", continent:"Europe", lat:59.9139, lng:10.7522, landmark:"Viking Ship Museum", desc:"A fjord-side capital with Viking heritage and northern lights.", currency:"Krone", language:"Norwegian", flagColors:["Red","White","Blue"] },
+  { id:"havana", name:"Havana", country:"Cuba", continent:"North America", lat:23.1136, lng:-82.3666, landmark:"El Capitolio", desc:"A colorful Caribbean capital of vintage cars and salsa rhythms.", currency:"Cuban Peso", language:"Spanish", flagColors:["Blue","White","Red"] },
+  { id:"lagos", name:"Lagos", country:"Nigeria", continent:"Africa", lat:6.5244, lng:3.3792, landmark:"National Theatre", desc:"Africa's largest city, a pulsing hub of commerce and Nollywood.", currency:"Naira", language:"English", flagColors:["Green","White"] },
+  { id:"seoul", name:"Seoul", country:"South Korea", continent:"Asia", lat:37.5665, lng:126.9780, landmark:"Gyeongbokgung Palace", desc:"A high-tech capital where ancient palaces meet neon-lit streets.", currency:"Won", language:"Korean", flagColors:["White","Red","Blue","Black"] },
+  { id:"stockholm", name:"Stockholm", country:"Sweden", continent:"Europe", lat:59.3293, lng:18.0686, landmark:"Vasa Museum", desc:"A beautiful city spread across fourteen islands in the Baltic Sea.", currency:"Swedish Krona", language:"Swedish", flagColors:["Blue","Yellow"] },
+  { id:"bogota", name:"Bogota", country:"Colombia", continent:"South America", lat:4.7110, lng:-74.0721, landmark:"Gold Museum", desc:"A high-altitude capital known for emeralds, coffee, and colonial charm.", currency:"Colombian Peso", language:"Spanish", flagColors:["Yellow","Blue","Red"] },
+  { id:"lisbon", name:"Lisbon", country:"Portugal", continent:"Europe", lat:38.7223, lng:-9.1393, landmark:"Belem Tower", desc:"A hilly coastal city of explorers, pastéis de nata, and fado music.", currency:"Euro", language:"Portuguese", flagColors:["Green","Red"] },
+  { id:"dublin", name:"Dublin", country:"Ireland", continent:"Europe", lat:53.3498, lng:-6.2603, landmark:"Trinity College", desc:"A literary capital of pubs, poets, and Celtic heritage.", currency:"Euro", language:"English", flagColors:["Green","White","Orange"] },
+  { id:"montreal", name:"Montreal", country:"Canada", continent:"North America", lat:45.5017, lng:-73.5673, landmark:"Notre-Dame Basilica", desc:"A bilingual city of cobblestone streets, poutine, and jazz festivals.", currency:"Canadian Dollar", language:"French", flagColors:["Red","White"] }
+];
+
+const SUSPECTS = [
+  { id:"anita_bath", name:"Anita Bath", gender:"Female", hair:"Red", accessory:"Earring", hobby:"Surfing", feature:"Tall" },
+  { id:"art_schrival", name:"Art Schrival", gender:"Male", hair:"Brown", accessory:"Scar", hobby:"Painting", feature:"Thin" },
+  { id:"dinah_myte", name:"Dinah Myte", gender:"Female", hair:"Blonde", accessory:"Tattoo", hobby:"Skiing", feature:"Short" },
+  { id:"hal_tosis", name:"Hal E. Tosis", gender:"Male", hair:"Black", accessory:"Glasses", hobby:"Chess", feature:"Heavy" },
+  { id:"ivanna_steele", name:"Ivanna Steele", gender:"Female", hair:"Black", accessory:"Ring", hobby:"Tennis", feature:"Tall" },
+  { id:"jack_cheez", name:"Jack Cheez", gender:"Male", hair:"Blonde", accessory:"Earring", hobby:"Cooking", feature:"Heavy" },
+  { id:"barry_koodah", name:"Barry Koodah", gender:"Male", hair:"Brown", accessory:"Tattoo", hobby:"Surfing", feature:"Tall" },
+  { id:"dee_pockets", name:"Dee Pockets", gender:"Female", hair:"Gray", accessory:"Glasses", hobby:"Chess", feature:"Thin" },
+  { id:"flo_eddy", name:"Flo N. Eddy", gender:"Female", hair:"Brown", accessory:"Scar", hobby:"Music", feature:"Short" },
+  { id:"herb_aside", name:"Herb Aside", gender:"Male", hair:"Red", accessory:"Ring", hobby:"Cooking", feature:"Thin" },
+  { id:"indy_slammer", name:"Indy Slammer", gender:"Male", hair:"Black", accessory:"Scar", hobby:"Mountaineering", feature:"Heavy" },
+  { id:"kay_serrah", name:"Kay Serrah-Serrah", gender:"Female", hair:"Blonde", accessory:"Earring", hobby:"Music", feature:"Tall" },
+  { id:"ken_sparadigm", name:"Ken U. Sparadigm", gender:"Male", hair:"Gray", accessory:"Glasses", hobby:"Tennis", feature:"Short" },
+  { id:"les_cash", name:"Les Cash", gender:"Male", hair:"Red", accessory:"Tattoo", hobby:"Skiing", feature:"Tall" },
+  { id:"lisa_carr", name:"Lisa Carr", gender:"Female", hair:"Black", accessory:"Ring", hobby:"Painting", feature:"Thin" },
+  { id:"lou_pole", name:"Lou Pole", gender:"Male", hair:"Brown", accessory:"Earring", hobby:"Mountaineering", feature:"Heavy" },
+  { id:"jerri_riggs", name:"Jerri Riggs", gender:"Female", hair:"Red", accessory:"Tattoo", hobby:"Skiing", feature:"Short" },
+  { id:"don_hout", name:"Don N. Hout", gender:"Male", hair:"Gray", accessory:"Scar", hobby:"Cooking", feature:"Thin" },
+  { id:"leia_land", name:"Leia D. Land", gender:"Female", hair:"Blonde", accessory:"Glasses", hobby:"Tennis", feature:"Heavy" },
+  { id:"auntie_matter", name:"Auntie Matter", gender:"Female", hair:"Gray", accessory:"Ring", hobby:"Chess", feature:"Short" },
+  { id:"carmen", name:"Carmen Sandiego", gender:"Female", hair:"Black", accessory:"Earring", hobby:"Painting", feature:"Tall" }
+];
+
+const STOLEN_ITEMS = [
+  { name:"The Mona Lisa", origin:"Paris", desc:"Leonardo da Vinci's enigmatic masterpiece" },
+  { name:"The Crown Jewels", origin:"London", desc:"The priceless regalia of the British monarchy" },
+  { name:"The Rosetta Stone", origin:"Cairo", desc:"The key to deciphering ancient Egyptian hieroglyphs" },
+  { name:"A Legendary Samurai Sword", origin:"Tokyo", desc:"A 500-year-old katana of a legendary shogun" },
+  { name:"Terracotta Warrior Statue", origin:"Beijing", desc:"One of the original terracotta soldiers of Emperor Qin" },
+  { name:"The Koh-i-Noor Diamond", origin:"New Delhi", desc:"One of the largest cut diamonds in the world" },
+  { name:"A Fabergé Egg", origin:"Moscow", desc:"An ornate jeweled egg crafted for Russian royalty" },
+  { name:"The Statue of Liberty's Torch", origin:"New York", desc:"The flame of freedom from Lady Liberty herself" },
+  { name:"The Carnival Queen's Crown", origin:"Rio de Janeiro", desc:"A dazzling gem-encrusted crown worn at Carnival" },
+  { name:"The Opera House Chandelier", origin:"Sydney", desc:"A magnificent crystal chandelier from the Sydney Opera House" },
+  { name:"The Golden Mask of Tutankhamun", origin:"Cairo", desc:"The iconic golden death mask of the boy pharaoh" },
+  { name:"The Jade Buddha", origin:"Bangkok", desc:"A sacred emerald Buddha statue from the Grand Palace" },
+  { name:"Incan Gold Idol", origin:"Lima", desc:"A golden idol from the lost city of the Incas" },
+  { name:"The Aztec Sun Stone", origin:"Mexico City", desc:"The massive carved calendar of the Aztec empire" },
+  { name:"A Byzantine Mosaic", origin:"Istanbul", desc:"A priceless mosaic panel from the Hagia Sophia" },
+  { name:"Parthenon Marble Relief", origin:"Athens", desc:"An ancient sculptured marble from the Parthenon frieze" },
+  { name:"The Brandenburg Eagle", origin:"Berlin", desc:"A golden eagle sculpture from atop the Brandenburg Gate" },
+  { name:"A Viking Chieftain's Helmet", origin:"Oslo", desc:"An ancient helmet from a legendary Viking king" },
+  { name:"The Book of Kells", origin:"Dublin", desc:"An illuminated medieval manuscript of extraordinary beauty" },
+  { name:"A Goryeo Celadon Vase", origin:"Seoul", desc:"An exquisite jade-green pottery masterpiece from ancient Korea" }
+];
+
+const WITNESSES = ["LOCAL SHOPKEEPER","TAXI DRIVER","HOTEL CLERK","STREET VENDOR","TOUR GUIDE","AIRPORT WORKER","MUSEUM GUARD","CAFE OWNER","DOCKWORKER","LIBRARIAN"];
+
+const RANKS = [
+  { min:0, name:"Rookie", icon:"&#128737;" },
+  { min:2, name:"Sleuth", icon:"&#128737;&#65039;" },
+  { min:4, name:"Investigator", icon:"&#11088;" },
+  { min:6, name:"Spy Catcher", icon:"&#11088;&#65039;" },
+  { min:8, name:"Detective", icon:"&#127775;" },
+  { min:10, name:"Ace Detective", icon:"&#127775;&#65039;" },
+  { min:12, name:"Super Sleuth", icon:"&#128081;" }
+];
+
+// ============================================================
+// GAME STATE
+// ============================================================
+
+let G = {
+  playerName: "Detective",
+  casesCompleted: 0,
+  casesWon: 0,
+  completedSuspectIds: new Set(),
+  // Current case
+  currentCase: null,
+  playerCity: null,
+  fuel: 30,
+  trailIndex: 0,
+  warrantInfo: {},
+  warrantSuspect: null,
+  discoveredClues: [],
+  visitedCities: new Set(),
+  hasInvestigated: false,
+  currentClues: [],
+  caseOutcome: null
+};
+
+// ============================================================
+// UTILITY
+// ============================================================
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function distance(c1, c2) {
+  const R = 6371;
+  const dLat = (c2.lat - c1.lat) * Math.PI / 180;
+  const dLon = (c2.lng - c1.lng) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(c1.lat*Math.PI/180)*Math.cos(c2.lat*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function fuelCost(c1, c2) { return Math.max(1, Math.ceil(distance(c1, c2) / 500)); }
+
+function getRank(wins) {
+  let r = RANKS[0];
+  for (const rank of RANKS) { if (wins >= rank.min) r = rank; }
+  return r;
+}
+
+function fuelClass(f) { return f > 15 ? 'fuel-green' : f > 8 ? 'fuel-yellow' : 'fuel-red'; }
+
+function he(s) { return s; } // suspect pronouns
+function pronoun(s, type) {
+  if (type === 'sub') return s.gender === 'Male' ? 'He' : 'She';
+  if (type === 'obj') return s.gender === 'Male' ? 'him' : 'her';
+  if (type === 'pos') return s.gender === 'Male' ? 'His' : 'Her';
+}
+
+// ============================================================
+// CASE GENERATION
+// ============================================================
+
+function generateCase(num) {
+  const cities = shuffle(CITIES);
+  const available = SUSPECTS.filter(s => s.id !== 'carmen' && !G.completedSuspectIds.has(s.id));
+  const thief = (num >= 12 || available.length === 0) ? SUSPECTS.find(s => s.id === 'carmen') : pick(available);
+  const trailLen = num <= 3 ? 4 : num <= 9 ? 5 : 6;
+  const startCity = cities[0];
+  const trail = [];
+  const used = new Set([startCity.id]);
+  for (let i = 1; trail.length < trailLen && i < cities.length; i++) {
+    if (!used.has(cities[i].id)) { trail.push(cities[i]); used.add(cities[i].id); }
+  }
+  const maxFuel = num <= 3 ? 30 : num <= 6 ? 25 : num <= 9 ? 20 : num <= 11 ? 18 : 15;
+  return { caseNumber: num, stolenItem: pick(STOLEN_ITEMS), thief, trail, startCity, maxFuel };
+}
+
+// ============================================================
+// CLUE GENERATION
+// ============================================================
+
+function destClues(city) {
+  return shuffle([
+    `I heard them asking for a phrase book to learn ${city.language}.`,
+    `They were mumbling something in what sounded like ${city.language}.`,
+    `They were exchanging money for ${city.currency}s at the currency booth.`,
+    `I saw them counting a stack of ${city.currency}s.`,
+    `They had a flag with ${city.flagColors.join(' and ')} on their luggage.`,
+    `I noticed a small flag pin — it was ${city.flagColors.join(' and ')}.`,
+    `They mentioned wanting to visit the ${city.landmark}.`,
+    `I overheard them say, "I can't wait to see the ${city.landmark}!"`,
+    `They bought a plane ticket to somewhere in ${city.continent}.`,
+    `They said they were heading to ${city.continent}.`,
+    `They asked for directions to the ${city.country} embassy.`,
+    `They were reading a travel guide about "${city.desc}"`
+  ]);
+}
+
+function suspectClue(suspect, known) {
+  const unrevealed = [];
+  if (!known.gender) unrevealed.push('gender');
+  if (!known.hair) unrevealed.push('hair');
+  if (!known.accessory) unrevealed.push('accessory');
+  if (!known.hobby) unrevealed.push('hobby');
+  if (!known.feature) unrevealed.push('feature');
+  if (unrevealed.length === 0) return null;
+  const field = pick(unrevealed);
+  const sub = pronoun(suspect,'sub'), obj = pronoun(suspect,'obj'), pos = pronoun(suspect,'pos');
+  let text = '';
+  switch(field) {
+    case 'gender': text = suspect.gender === 'Male' ? "The person I saw was definitely a man." : "The person I saw was definitely a woman."; break;
+    case 'hair': text = pick([`I noticed they had ${suspect.hair.toLowerCase()} hair.`,`The suspect's ${suspect.hair.toLowerCase()} hair was hard to miss.`,`${pos} hair was ${suspect.hair.toLowerCase()} — I'm sure of it.`]); break;
+    case 'accessory':
+      switch(suspect.accessory) {
+        case 'Earring': text = `${sub} was wearing a flashy earring.`; break;
+        case 'Tattoo': text = `I spotted a tattoo on ${obj} arm.`; break;
+        case 'Scar': text = `${sub} had a noticeable scar on ${pos.toLowerCase()} face.`; break;
+        case 'Glasses': text = `${sub} was wearing thick glasses.`; break;
+        case 'Ring': text = `I noticed a large jeweled ring on ${pos.toLowerCase()} finger.`; break;
+      } break;
+    case 'hobby':
+      switch(suspect.hobby) {
+        case 'Tennis': text = `${sub} was carrying a tennis racket.`; break;
+        case 'Skiing': text = `I heard ${obj} talking about ski slopes.`; break;
+        case 'Surfing': text = `${sub} mentioned catching the perfect wave.`; break;
+        case 'Painting': text = `${sub} had paint stains on ${pos.toLowerCase()} clothes.`; break;
+        case 'Chess': text = `I saw ${obj} fiddling with a chess piece.`; break;
+        case 'Music': text = `${sub} was humming a tune and tapping ${pos.toLowerCase()} foot.`; break;
+        case 'Cooking': text = `${sub} was raving about local recipes.`; break;
+        case 'Mountaineering': text = `${sub} had climbing gear and rope in ${pos.toLowerCase()} bag.`; break;
+      } break;
+    case 'feature':
+      switch(suspect.feature) {
+        case 'Tall': text = `${sub} was really tall — had to duck through the doorway.`; break;
+        case 'Short': text = `${sub} was quite short — could barely see over the counter.`; break;
+        case 'Heavy': text = `${sub} was heavyset — a big, stocky person.`; break;
+        case 'Thin': text = `${sub} was very thin — almost wiry.`; break;
+      } break;
+  }
+  return { field, value: suspect[field], text };
+}
+
+const DEAD_ENDS = [
+  "I haven't seen anyone suspicious around here.",
+  "Nope, nobody matching that description came through.",
+  "You might be in the wrong place, detective.",
+  "It's been quiet here. No sign of any crooks.",
+  "Sorry, I can't help you. Try another city.",
+  "The only thing stolen around here was my lunch from the break room.",
+  "Wrong trail, gumshoe. Better backtrack."
+];
+
+// ============================================================
+// SCREEN MANAGEMENT
+// ============================================================
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id + '-screen').classList.add('active');
+  if (id === 'city') renderCity();
+  if (id === 'travel') renderTravel();
+  if (id === 'warrant') renderWarrant();
+}
+
+// ============================================================
+// MAIN MENU
+// ============================================================
+
+document.getElementById('menu-start').onclick = function() {
+  this.style.display = 'none';
+  document.getElementById('menu-name').style.display = 'block';
+  document.getElementById('name-input').focus();
+};
+
+document.getElementById('name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startGame();
+});
+
+function startGame() {
+  const name = document.getElementById('name-input').value.trim() || 'Detective';
+  G.playerName = name;
+  G.casesCompleted = 0;
+  G.casesWon = 0;
+  G.completedSuspectIds = new Set();
+  startNextCase();
+}
+
+// ============================================================
+// CASE FLOW
+// ============================================================
+
+function startNextCase() {
+  const c = generateCase(G.casesCompleted + 1);
+  G.currentCase = c;
+  G.playerCity = c.startCity;
+  G.fuel = c.maxFuel;
+  G.trailIndex = 0;
+  G.warrantInfo = {};
+  G.warrantSuspect = null;
+  G.discoveredClues = [];
+  G.visitedCities = new Set([c.startCity.id]);
+  G.hasInvestigated = false;
+  G.currentClues = [];
+  G.caseOutcome = null;
+  showBriefing();
+}
+
+function showBriefing() {
+  const c = G.currentCase;
+  const rank = getRank(G.casesWon);
+  document.getElementById('brief-rank-icon').innerHTML = rank.icon;
+  document.getElementById('brief-rank-label').textContent = rank.name.toUpperCase();
+  document.getElementById('briefing-go-btn').innerHTML = `&#9992; HEAD TO ${c.startCity.name.toUpperCase()}`;
+
+  document.getElementById('briefing-content').innerHTML = `
+    <div class="brief-case">CASE #${c.caseNumber}</div>
+    <hr style="border-color:rgba(240,192,48,0.2);margin-bottom:16px">
+    <p class="brief-text brief-green">Good day, ${G.playerName}.</p>
+    <p class="brief-text">We have a situation. A V.I.L.E. agent has stolen <span class="brief-highlight">${c.stolenItem.name}</span> from ${c.stolenItem.origin}!</p>
+    <p class="brief-text brief-item">"${c.stolenItem.desc}"</p>
+    <p class="brief-text">Our sources indicate the thief was last spotted in <span class="brief-highlight">${c.startCity.name}, ${c.startCity.country}</span>. Travel there immediately and pick up the trail.</p>
+    <p class="brief-text brief-fuel">You have <strong>${c.maxFuel} units of fuel</strong>. Use it wisely — once you run out, the case goes cold.</p>
+    <p class="brief-text">Interview witnesses, gather clues, and when you have enough evidence, contact <span class="brief-highlight">Warren the Warrant Robot</span> to issue an arrest warrant.</p>
+    <p class="brief-text brief-green">Good luck, ${rank.name} ${G.playerName}. ACME is counting on you.</p>
+  `;
+  showScreen('briefing');
+}
+
+function proceedToCity() {
+  G.hasInvestigated = false;
+  G.currentClues = [];
+  showScreen('city');
+}
+
+// ============================================================
+// CITY VIEW
+// ============================================================
+
+function isThiefHere() {
+  const c = G.currentCase;
+  if (!c) return false;
+  return G.trailIndex >= c.trail.length && G.playerCity.id === c.trail[c.trail.length - 1].id;
+}
+
+function renderCity() {
+  const c = G.currentCase;
+  const city = G.playerCity;
+
+  // Fuel
+  const fuelEl = document.getElementById('city-fuel-num');
+  fuelEl.textContent = G.fuel;
+  fuelEl.className = fuelClass(G.fuel);
+
+  // Case number
+  document.getElementById('city-case-num').textContent = `CASE #${c.caseNumber}`;
+
+  // Warrant icon
+  document.getElementById('city-warrant-icon').innerHTML = G.warrantSuspect ? '&#9989;' : '&#128196;';
+
+  // City header
+  document.getElementById('city-header-area').innerHTML = `
+    <div class="city-name-row">
+      <span class="city-pin">&#128205;</span>
+      <div>
+        <div class="city-name">${city.name.toUpperCase()}</div>
+        <div class="city-country">${city.country}</div>
+      </div>
+      <span class="city-continent">${city.continent}</span>
+    </div>
+    <div class="city-landmark">&#127963; ${city.landmark}</div>
+    <div class="city-desc">${city.desc}</div>
+  `;
+
+  // Content
+  const content = document.getElementById('city-content');
+  if (!G.hasInvestigated) {
+    content.innerHTML = `
+      <div style="text-align:center;padding:30px 0" class="fade-in">
+        <div style="font-size:48px;opacity:0.4;margin-bottom:16px">&#128270;</div>
+        <p style="font-size:14px;margin-bottom:8px">You've arrived at ${city.name}.</p>
+        <p style="font-size:13px;color:#888;margin-bottom:24px">Interview witnesses and look for clues about the V.I.L.E. agent.</p>
+        <button class="btn btn-cyan" onclick="investigate()">&#128100; INVESTIGATE</button>
+      </div>
+    `;
+  } else {
+    renderClues(content);
+  }
+
+  // Actions
+  renderActions();
+}
+
+function investigate() {
+  const c = G.currentCase;
+  G.hasInvestigated = true;
+
+  const onTrail = c.trail.some(t => t.id === G.playerCity.id);
+
+  if (isThiefHere()) {
+    G.currentClues = [
+      { type:'dest', text:"Wait... I think the suspect is still here! Look around!" },
+      { type:'dest', text:"Someone matching the description was just seen nearby!" }
+    ];
+    renderCity();
+    return;
+  }
+
+  if (onTrail) {
+    const trailIdx = c.trail.findIndex(t => t.id === G.playerCity.id);
+    if (trailIdx >= G.trailIndex) {
+      G.trailIndex = Math.min(trailIdx + 1, c.trail.length);
+    }
+
+    const clues = [];
+    const nextCity = trailIdx + 1 < c.trail.length ? c.trail[trailIdx + 1] : null;
+
+    if (nextCity) {
+      const dc = destClues(nextCity);
+      const numDest = c.caseNumber <= 4 ? 2 : 1;
+      for (let i = 0; i < numDest && i < dc.length; i++) {
+        clues.push({ type:'dest', text: dc[i] });
+      }
+    }
+
+    const numSuspect = c.caseNumber <= 6 ? 2 : 1;
+    for (let i = 0; i < numSuspect; i++) {
+      const sc = suspectClue(c.thief, G.warrantInfo);
+      if (sc) {
+        clues.push({ type:'suspect', field: sc.field, value: sc.value, text: sc.text });
+        G.warrantInfo[sc.field] = sc.value;
+      }
+    }
+
+    G.currentClues = shuffle(clues);
+  } else {
+    const n = 1 + Math.floor(Math.random() * 2);
+    G.currentClues = [];
+    for (let i = 0; i < n; i++) {
+      G.currentClues.push({ type:'dead', text: pick(DEAD_ENDS) });
+    }
+  }
+
+  renderCity();
+}
+
+function renderClues(container) {
+  let html = '<div class="fade-in">';
+
+  if (isThiefHere()) {
+    html += '<div class="thief-banner">&#9888; THE SUSPECT IS HERE! &#9888;</div>';
+  }
+
+  html += '<div class="section-title" style="color:var(--cyan)">WITNESS REPORTS</div>';
+
+  for (const clue of G.currentClues) {
+    const isDest = clue.type === 'dest';
+    const isDead = clue.type === 'dead';
+    const cssClass = isDead ? 'clue-dest' : (isDest ? 'clue-dest' : 'clue-suspect');
+    const icon = isDead ? '&#10060;' : (isDest ? '&#9992;' : '&#128270;');
+    const label = pick(WITNESSES);
+    html += `
+      <div class="card ${cssClass}" style="margin-bottom:10px">
+        <div class="clue-card">
+          <div class="clue-icon">${icon}</div>
+          <div>
+            <div class="clue-label">${label}</div>
+            <div class="clue-text">${clue.text}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Evidence summary
+  const w = G.warrantInfo;
+  const count = ['gender','hair','accessory','hobby','feature'].filter(k => w[k]).length;
+  if (count > 0) {
+    html += `
+      <div class="card" style="border-color:rgba(224,128,48,0.15);margin-top:16px">
+        <div class="section-title" style="color:var(--orange);margin-bottom:8px">EVIDENCE COLLECTED</div>
+        ${evidenceRow('Gender', w.gender)}
+        ${evidenceRow('Hair', w.hair)}
+        ${evidenceRow('Accessory', w.accessory)}
+        ${evidenceRow('Hobby', w.hobby)}
+        ${evidenceRow('Build', w.feature)}
+        <div style="margin-top:8px;font-size:11px;color:${count >= 3 ? 'var(--green)' : 'var(--yellow)'}">${count}/3 clues needed for warrant</div>
+      </div>
+    `;
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function evidenceRow(label, value) {
+  return `<div class="evidence-row">
+    <span class="evidence-label">${label}:</span>
+    <span class="${value ? 'evidence-value' : 'evidence-unknown'}">${value || '???'}</span>
+  </div>`;
+}
+
+function renderActions() {
+  const bar = document.getElementById('city-actions');
+  let html = `
+    <button class="action-btn" onclick="showScreen('travel')">
+      <span class="icon">&#9992;</span>TRAVEL
+    </button>
+    <button class="action-btn yellow" onclick="showScreen('warrant')">
+      <span class="icon">&#128196;</span>WARRANT
+    </button>
+  `;
+
+  if (isThiefHere() && G.warrantSuspect) {
+    html += `
+      <button class="action-btn red" onclick="attemptArrest()">
+        <span class="icon">&#128274;</span>ARREST
+      </button>
+    `;
+  }
+
+  bar.innerHTML = html;
+}
+
+// ============================================================
+// TRAVEL
+// ============================================================
+
+function renderTravel() {
+  const fuelEl = document.getElementById('travel-fuel');
+  fuelEl.textContent = G.fuel;
+  fuelEl.className = fuelClass(G.fuel);
+
+  renderMinimap();
+  renderDestinations('');
+}
+
+function renderMinimap() {
+  const map = document.getElementById('travel-map');
+  const w = map.clientWidth, h = map.clientHeight;
+  let html = '';
+
+  // Grid lines
+  for (let i = 0; i < 5; i++) {
+    const y = h * i / 4;
+    html += `<div style="position:absolute;left:0;top:${y}px;width:100%;height:1px;background:rgba(64,208,224,0.08)"></div>`;
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = w * i / 6;
+    html += `<div style="position:absolute;left:${x}px;top:0;width:1px;height:100%;background:rgba(64,208,224,0.08)"></div>`;
+  }
+
+  for (const city of CITIES) {
+    const x = (city.lng + 180) / 360 * w;
+    const y = (90 - city.lat) / 180 * h;
+    const isPlayer = city.id === G.playerCity.id;
+    const isVisited = G.visitedCities.has(city.id);
+    const cls = isPlayer ? 'player' : (isVisited ? 'visited' : '');
+    html += `<div class="minimap-dot ${cls}" style="left:${x}px;top:${y}px"></div>`;
+    if (isPlayer) {
+      html += `<div class="minimap-label" style="left:${x}px;top:${y - 6}px">${city.name}</div>`;
+    }
+  }
+
+  map.innerHTML = html;
+}
+
+function filterDestinations() {
+  const q = document.getElementById('travel-search').value;
+  renderDestinations(q);
+}
+
+function renderDestinations(query) {
+  const dests = CITIES
+    .filter(c => c.id !== G.playerCity.id)
+    .map(c => ({ ...c, cost: fuelCost(G.playerCity, c) }))
+    .sort((a, b) => a.cost - b.cost);
+
+  const q = query.toLowerCase();
+  const filtered = q ? dests.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.country.toLowerCase().includes(q) ||
+    c.continent.toLowerCase().includes(q)
+  ) : dests;
+
+  const list = document.getElementById('dest-list');
+  list.innerHTML = filtered.map(c => {
+    const canAfford = c.cost <= G.fuel;
+    const visited = G.visitedCities.has(c.id) ? '<span class="dest-visited">&#10003;</span>' : '';
+    return `
+      <div class="dest-row ${canAfford ? '' : 'disabled'}" onclick="confirmTravel('${c.id}')">
+        <div>
+          <div class="dest-name">${c.name.toUpperCase()}</div>
+          <div class="dest-country">${c.country}</div>
+        </div>
+        <div style="display:flex;align-items:center">
+          ${visited}
+          <div class="dest-fuel ${canAfford ? '' : 'expensive'}">&#9981; ${c.cost}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function confirmTravel(cityId) {
+  const city = CITIES.find(c => c.id === cityId);
+  const cost = fuelCost(G.playerCity, city);
+  document.getElementById('modal-title').textContent = `Travel to ${city.name}?`;
+  document.getElementById('modal-text').textContent = `This will cost ${cost} fuel. You have ${G.fuel} remaining.`;
+  document.getElementById('modal-confirm-btn').onclick = () => { closeModal(); travelTo(cityId); };
+  document.getElementById('confirm-modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('confirm-modal').classList.remove('active');
+}
+
+function travelTo(cityId) {
+  const city = CITIES.find(c => c.id === cityId);
+  const cost = fuelCost(G.playerCity, city);
+  G.fuel -= cost;
+
+  if (G.fuel <= 0) {
+    G.fuel = 0;
+    G.caseOutcome = 'outOfFuel';
+    G.casesCompleted++;
+    showResult();
+    return;
+  }
+
+  G.playerCity = city;
+  G.visitedCities.add(city.id);
+  G.hasInvestigated = false;
+  G.currentClues = [];
+  showScreen('city');
+}
+
+// ============================================================
+// WARRANT
+// ============================================================
+
+function renderWarrant() {
+  const content = document.getElementById('warrant-content');
+  const w = G.warrantInfo;
+  const count = ['gender','hair','accessory','hobby','feature'].filter(k => w[k]).length;
+  const canIssue = count >= 3;
+
+  // Warren dialogue
+  const greetings = [
+    "BEEP BOOP! Welcome to the Warrant <em>ADJECTIVE</em>... I mean, OFFICE! I'm Warren, your <em>NOUN</em> assistant!",
+    "BZZT! Hello, <em>PROFESSION</em>! I am Warren the Warrant Robot, ready to <em>VERB</em> some warrants!",
+    "WHIRR CLICK! Greetings, detective! Warren here, your <em>ADJECTIVE</em> warrant-issuing companion!",
+    "BEEP! Warren reporting for <em>NOUN</em> duty! Got enough evidence to <em>VERB</em> a warrant?"
+  ];
+
+  let html = `
+    <div class="warren-box">
+      <div>
+        <div class="warren-icon">&#129302;</div>
+        <div class="warren-label">WARREN</div>
+      </div>
+      <div class="warren-speech" id="warren-speech">${pick(greetings)}</div>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,192,48,0.15)">
+      <div class="section-title" style="color:var(--yellow);margin-bottom:8px">EVIDENCE ON FILE</div>
+      ${evidenceRow('Gender', w.gender)}
+      ${evidenceRow('Hair Color', w.hair)}
+      ${evidenceRow('Accessory', w.accessory)}
+      ${evidenceRow('Hobby', w.hobby)}
+      ${evidenceRow('Build', w.feature)}
+      <div style="margin-top:8px;font-size:12px;color:${canIssue ? 'var(--green)' : 'var(--red)'}">${count}/3 evidence pieces collected</div>
+    </div>
+  `;
+
+  if (canIssue) {
+    const matching = SUSPECTS.filter(s => {
+      if (w.gender && s.gender !== w.gender) return false;
+      if (w.hair && s.hair !== w.hair) return false;
+      if (w.accessory && s.accessory !== w.accessory) return false;
+      if (w.hobby && s.hobby !== w.hobby) return false;
+      if (w.feature && s.feature !== w.feature) return false;
+      return true;
+    });
+
+    html += `<div class="section-title" style="color:var(--yellow);margin-top:16px">MATCHING SUSPECTS (${matching.length})</div>`;
+
+    for (const s of matching) {
+      const sel = G.warrantSuspect && G.warrantSuspect.id === s.id;
+      html += `
+        <div class="suspect-row ${sel ? 'selected' : ''}" onclick="selectSuspect('${s.id}')">
+          <div>&#128100;</div>
+          <div>
+            <div class="suspect-name">${s.name}</div>
+            <div class="suspect-traits">${s.gender} | ${s.hair} hair | ${s.feature}</div>
+          </div>
+          ${sel ? '<div style="margin-left:auto">&#9989;</div>' : ''}
+        </div>
+      `;
+    }
+
+    html += `<button class="btn btn-yellow btn-full" style="margin-top:12px" id="issue-warrant-btn" ${G.warrantSuspect ? '' : 'disabled'} onclick="issueWarrant()">&#128196; ISSUE WARRANT</button>`;
+  } else {
+    html += '<p style="color:var(--red);text-align:center;padding:16px;font-size:14px">Gather more evidence to issue a warrant!</p>';
+  }
+
+  if (G.warrantSuspect) {
+    html += `
+      <div class="warrant-active">
+        <span>&#9989;</span>
+        Active warrant: ${G.warrantSuspect.name}
+      </div>
+    `;
+  }
+
+  content.innerHTML = html;
+}
+
+function selectSuspect(id) {
+  const s = SUSPECTS.find(s => s.id === id);
+  G.warrantSuspect = s;
+  renderWarrant();
+}
+
+function issueWarrant() {
+  if (!G.warrantSuspect) return;
+  const responses = [
+    `BEEP BOOP! Warrant <em>VERB</em>-ed for ${G.warrantSuspect.name}! That <em>ADJECTIVE</em> criminal won't escape now!`,
+    `BZZT! Processing... DING! One fresh warrant for ${G.warrantSuspect.name}, hot off the <em>NOUN</em>!`,
+    `WHIRR! Warrant issued! ${G.warrantSuspect.name} better start <em>VERB</em>-ing, because ACME is on the case!`
+  ];
+  document.getElementById('warren-speech').innerHTML = pick(responses);
+}
+
+// ============================================================
+// ARREST
+// ============================================================
+
+function attemptArrest() {
+  const c = G.currentCase;
+  if (!G.warrantSuspect) {
+    G.caseOutcome = 'noWarrant';
+  } else if (isThiefHere() || G.playerCity.id === c.trail[c.trail.length - 1].id) {
+    G.caseOutcome = G.warrantSuspect.id === c.thief.id ? 'captured' : 'wrongSuspect';
+    if (G.caseOutcome === 'captured') {
+      G.casesWon++;
+      G.completedSuspectIds.add(c.thief.id);
+    }
+  } else {
+    G.caseOutcome = 'noWarrant';
+  }
+  G.casesCompleted++;
+  showResult();
+}
+
+// ============================================================
+// RESULT
+// ============================================================
+
+function showResult() {
+  const c = G.currentCase;
+  const outcome = G.caseOutcome;
+  const content = document.getElementById('result-content');
+  const rank = getRank(G.casesWon);
+
+  let icon, title, titleColor, desc, bgColor;
+
+  switch(outcome) {
+    case 'captured':
+      icon = '&#128737;&#65039;'; titleColor = 'var(--green)'; bgColor = 'linear-gradient(to bottom,#001a00,#000)';
+      title = 'SUSPECT<br>CAPTURED!';
+      desc = c.thief.id === 'carmen'
+        ? `Incredible work, ${G.playerName}! You've captured Carmen Sandiego herself! ACME's finest hour!`
+        : `Great work, ${G.playerName}! ${c.thief.name} has been apprehended and ${c.stolenItem.name} has been recovered!`;
+      break;
+    case 'wrongSuspect':
+      icon = '&#10060;'; titleColor = 'var(--orange)'; bgColor = 'linear-gradient(to bottom,#1a0a00,#000)';
+      title = 'WRONG<br>SUSPECT!';
+      desc = `The jury found the suspect innocent. ${c.thief.name} was the real culprit! ${c.stolenItem.name} remains missing.`;
+      break;
+    case 'outOfFuel':
+      icon = '&#9981;'; titleColor = 'var(--red)'; bgColor = 'linear-gradient(to bottom,#1a0000,#000)';
+      title = 'OUT OF<br>FUEL!';
+      desc = `You ran out of fuel and the trail has gone cold. ${c.thief.name} escaped with ${c.stolenItem.name}!`;
+      break;
+    case 'noWarrant':
+      icon = '&#128196;'; titleColor = 'var(--orange)'; bgColor = 'linear-gradient(to bottom,#1a0a00,#000)';
+      title = 'NO VALID<br>WARRANT!';
+      desc = `You can't make an arrest without a valid warrant! The suspect slipped away.`;
+      break;
+  }
+
+  document.getElementById('result-screen').style.background = bgColor;
+
+  let html = `
+    <div class="fade-in" style="display:flex;flex-direction:column;align-items:center">
+      <div class="result-icon">${icon}</div>
+      <div class="result-title" style="color:${titleColor}">${title}</div>
+      <div class="result-desc">${desc}</div>
+      <div style="color:#888;font-size:12px;margin-bottom:4px">Case #${c.caseNumber} | Stolen: ${c.stolenItem.name}</div>
+      <div style="color:#888;font-size:12px;margin-bottom:20px">Suspect: ${c.thief.name}</div>
+      <div style="color:var(--yellow);font-weight:bold;font-size:14px;margin-bottom:4px">RANK: ${rank.name.toUpperCase()}</div>
+      <div style="color:#888;font-size:12px;margin-bottom:24px">Cases Won: ${G.casesWon} / ${G.casesCompleted}</div>
+  `;
+
+  if (outcome === 'captured' && G.casesCompleted < 12) {
+    html += `<button class="btn btn-green btn-full" style="max-width:280px;margin-bottom:12px" onclick="startNextCase()">&#10145; NEXT CASE</button>`;
+  }
+  if (outcome === 'captured' && G.casesCompleted >= 12) {
+    html += `<button class="btn btn-yellow btn-full" style="max-width:280px;margin-bottom:12px" onclick="showCareer()">&#128081; VIEW CAREER SUMMARY</button>`;
+  }
+  html += `<button class="btn btn-outline" style="max-width:280px" onclick="returnToMenu()">MAIN MENU</button>`;
+  html += '</div>';
+
+  content.innerHTML = html;
+  showScreen('result');
+}
+
+// ============================================================
+// CAREER SUMMARY
+// ============================================================
+
+function showCareer() {
+  const rank = getRank(G.casesWon);
+  const winRate = G.casesCompleted > 0 ? Math.round(G.casesWon / G.casesCompleted * 100) : 0;
+  const content = document.getElementById('career-content');
+
+  content.innerHTML = `
+    <div class="fade-in" style="text-align:center">
+      <div style="font-size:60px;margin-bottom:16px">&#128081;</div>
+      <div style="font-size:26px;font-weight:bold;color:var(--yellow);letter-spacing:2px;margin-bottom:24px">CAREER SUMMARY</div>
+      <div class="card" style="border-color:rgba(240,192,48,0.2);padding:20px;max-width:300px;width:100%;margin:0 auto 20px">
+        <div class="evidence-row"><span class="evidence-label">Detective</span><span class="evidence-value">${G.playerName}</span></div>
+        <div class="evidence-row"><span class="evidence-label">Final Rank</span><span class="evidence-value">${rank.name}</span></div>
+        <div class="evidence-row"><span class="evidence-label">Cases Completed</span><span class="evidence-value">${G.casesCompleted}</span></div>
+        <div class="evidence-row"><span class="evidence-label">Criminals Caught</span><span class="evidence-value">${G.casesWon}</span></div>
+        <div class="evidence-row"><span class="evidence-label">Success Rate</span><span class="evidence-value">${winRate}%</span></div>
+      </div>
+      ${G.casesWon >= 12 ? '<p style="color:var(--green);font-size:13px;margin-bottom:20px;padding:0 20px">You\'ve captured every V.I.L.E. agent, including Carmen Sandiego! You are ACME\'s greatest detective!</p>' : ''}
+      <button class="btn btn-yellow" onclick="returnToMenu()">RETURN TO MAIN MENU</button>
+    </div>
+  `;
+
+  document.getElementById('career-screen').style.background = 'linear-gradient(to bottom,#1a1000,#000)';
+  showScreen('career');
+}
+
+function returnToMenu() {
+  // Reset menu
+  document.getElementById('menu-start').style.display = '';
+  document.getElementById('menu-name').style.display = 'none';
+  document.getElementById('name-input').value = '';
+  showScreen('menu');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+
+showScreen('menu');
+</script>
+</body>
+</html>
